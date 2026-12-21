@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{{TituloEvento}} | Northwind</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f6f4;font-family:Arial,Helvetica,sans-serif;color:#1f2d27;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f6f4;padding:24px 12px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #dde6e1;">
+                    <tr>
+                        <td style="background-color:#10553D;padding:28px 32px;text-align:left;">
+                            <p style="margin:0;font-size:26px;line-height:32px;font-weight:bold;letter-spacing:3px;color:#ffffff;">NORTHWIND</p>
+                            <p style="margin:6px 0 0 0;font-size:14px;line-height:20px;color:#cfe3d8;">Sistema de Gestión Comercial</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color:#17734F;padding:18px 32px;">
+                            <h1 style="margin:0;font-size:22px;line-height:28px;color:#ffffff;font-weight:bold;">{{TituloEvento}}</h1>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:28px 32px 8px 32px;">
+                            <p style="margin:0 0 20px 0;font-size:15px;line-height:24px;color:#33443c;">{{MensajeDescriptivo}}</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0 32px 24px 32px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-size:14px;line-height:21px;">
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;width:42%;">Número de pedido</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">#{{OrderId}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;">Fecha del pedido</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">{{OrderDate}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;">Cliente</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">{{CustomerName}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;">Empleado responsable</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">{{EmployeeName}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;">Empresa de envío</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">{{ShipperName}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;">Destino de envío</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">{{ShippingDestination}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;">Costo de flete</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">{{Freight}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:10px 12px;background-color:#f3f6f4;border-bottom:1px solid #dde6e1;font-weight:bold;color:#10553D;">Registrado por</td>
+                                    <td style="padding:10px 12px;border-bottom:1px solid #dde6e1;color:#1f2d27;">{{RegisteredBy}}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:4px 32px 28px 32px;">
+                            <p style="margin:0;font-size:12px;line-height:18px;color:#5f6f67;">Fecha de generación: <strong style="color:#17734F;">{{GeneratedAt}}</strong></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="background-color:#10553D;padding:18px 32px;text-align:center;">
+                            <p style="margin:0;font-size:12px;line-height:18px;color:#ffffff;">Northwind | Notificación automática generada tras la persistencia en PostgreSQL. No responda a este correo.</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

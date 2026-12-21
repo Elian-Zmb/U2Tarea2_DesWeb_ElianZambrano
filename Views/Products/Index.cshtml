@@ -1,0 +1,245 @@
+@model List<NorthwindWeb.Models.Product>
+@using NorthwindWeb.ViewModels
+@{
+    ViewData["Title"] = "Ejercicios LINQ - Northwind";
+
+    var ejercicio = ViewBag.Ejercicio as string;
+    var titulo = ViewBag.Titulo as string;
+    var conteo = ViewBag.Conteo is int c ? c : 0;
+    var conteoReporte = ViewBag.ConteoReporte is int cr ? cr : 0;
+    var indicadores = ViewBag.Indicadores as List<IndicadorItem> ?? new List<IndicadorItem>();
+    var columnas = ViewBag.Columnas as List<string> ?? new List<string>();
+    var filas = ViewBag.Filas as List<List<string>> ?? new List<List<string>>();
+    var nota = ViewBag.Nota as string;
+
+    var productos = Model ?? new List<NorthwindWeb.Models.Product>();
+    var hayProductos = productos.Count > 0;
+    var hayReporte = columnas.Count > 0;
+}
+
+<style>
+    body {
+        background-color: #ffffff;
+        color: #1b1b1b;
+    }
+
+    .ejercicio-encabezado {
+        border-left: 6px solid #0d6efd;
+        background-color: #f4f7fb;
+        padding: 14px 18px;
+        margin-bottom: 18px;
+        border-radius: 4px;
+    }
+
+    .ejercicio-encabezado h1 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .ejercicio-encabezado .conteo {
+        font-size: 0.95rem;
+        color: #3b3b3b;
+    }
+
+    .indicador-card {
+        border: 1px solid #cfd8e3;
+        background-color: #fbfcfe;
+        height: 100%;
+    }
+
+    .indicador-card .etiqueta {
+        font-size: 0.78rem;
+        color: #4a4a4a;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .indicador-card .valor {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #0b3d91;
+    }
+
+    .tabla-titulo {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 18px 0 8px 0;
+        color: #16365c;
+    }
+
+    table.tabla-datos {
+        font-size: 0.85rem;
+        background-color: #ffffff;
+    }
+
+    table.tabla-datos thead th {
+        background-color: #e7edf5;
+        color: #12263f;
+        border-color: #b9c6d6;
+        white-space: nowrap;
+    }
+
+    table.tabla-datos td,
+    table.tabla-datos th {
+        border-color: #c9d3df;
+        vertical-align: middle;
+    }
+
+    table.tabla-datos tbody tr:nth-child(even) {
+        background-color: #f7f9fc;
+    }
+
+    .sin-datos {
+        border: 1px solid #e0b4b4;
+        background-color: #fff5f5;
+        color: #7a1f1f;
+        padding: 12px 16px;
+        border-radius: 4px;
+    }
+
+    .nota-tecnica {
+        border: 1px solid #b8d4ea;
+        background-color: #f2f8fd;
+        color: #1f3d57;
+        padding: 12px 16px;
+        border-radius: 4px;
+        margin-top: 16px;
+        font-size: 0.9rem;
+    }
+
+    @@media print {
+        body {
+            background: #ffffff !important;
+            color: #000000 !important;
+        }
+
+        .navbar, footer {
+            display: none !important;
+        }
+
+        .ejercicio-encabezado {
+            background: #ffffff !important;
+            border-left: 4px solid #000000;
+        }
+
+        table.tabla-datos thead th {
+            background: #e9e9e9 !important;
+        }
+    }
+</style>
+
+@if (!string.IsNullOrEmpty(ejercicio))
+{
+    <div class="ejercicio-encabezado">
+        <h1>Ejercicio @ejercicio - @titulo</h1>
+        <div class="conteo">Registros mostrados: <strong>@conteo</strong></div>
+    </div>
+}
+else
+{
+    <div class="ejercicio-encabezado">
+        <h1>@titulo</h1>
+        <div class="conteo">Registros mostrados: <strong>@conteo</strong></div>
+    </div>
+}
+
+@if (indicadores.Count > 0)
+{
+    <div class="row g-2 mb-3">
+        @foreach (var indicador in indicadores)
+        {
+            <div class="col-md-4">
+                <div class="card indicador-card">
+                    <div class="card-body py-2">
+                        <div class="etiqueta">@indicador.Etiqueta</div>
+                        <div class="valor">@indicador.Valor</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (hayProductos)
+{
+    <div class="tabla-titulo">Tabla de productos</div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm tabla-datos">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Proveedor</th>
+                    <th class="text-end">Precio</th>
+                    <th class="text-end">Stock</th>
+                    <th>Descontinuado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var producto in productos)
+                {
+                    <tr>
+                        <td>@producto.ProductId</td>
+                        <td>@producto.ProductName</td>
+                        <td>@(producto.Category?.CategoryName ?? "Sin categoría")</td>
+                        <td>@(producto.Supplier?.CompanyName ?? "Sin proveedor")</td>
+                        <td class="text-end">@(producto.UnitPrice?.ToString("0.00") ?? "")</td>
+                        <td class="text-end">@(producto.UnitsInStock?.ToString() ?? "")</td>
+                        <td>@(producto.Discontinued ? "Sí" : "No")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (hayReporte)
+{
+    <div class="tabla-titulo">Reporte de la consulta</div>
+    <div class="conteo mb-2" style="font-size:0.9rem;color:#3b3b3b;">
+        Filas del reporte: <strong>@conteoReporte</strong>
+    </div>
+
+    @if (filas.Count == 0)
+    {
+        <div class="sin-datos">El reporte devolvió 0 filas.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm tabla-datos">
+                <thead>
+                    <tr>
+                        @foreach (var columna in columnas)
+                        {
+                            <th>@columna</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var fila in filas)
+                    {
+                        <tr>
+                            @foreach (var celda in fila)
+                            {
+                                <td>@celda</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+
+@if (!hayProductos && !hayReporte)
+{
+    <div class="sin-datos">La consulta devolvió 0 filas.</div>
+}
+
+@if (!string.IsNullOrEmpty(nota))
+{
+    <div class="nota-tecnica">@nota</div>
+}

@@ -1,0 +1,19 @@
+# Artefactos de compilación
+bin/
+obj/
+
+# Configuración local de editores
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Configuración local y credenciales
+appsettings.Development.json
+appsettings.Production.json
+
+# Archivo generado por el scaffolding de Identity
+ScaffoldingReadMe.txt
+
+# Documento interno de análisis (se conserva solo en el entorno local)
+REPORTE_ANALISIS.md
